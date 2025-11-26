@@ -1,0 +1,287 @@
+<!-- Hero Section with Animated Background -->
+<div class="relative overflow-hidden text-white hero-section">
+  <!-- Animated Background Slideshow -->
+  <div class="hero-background">
+    <div
+      class="hero-slide active"
+      style="
+        background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=80');
+      "
+    ></div>
+    <div
+      class="hero-slide"
+      style="
+        background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80');
+      "
+    ></div>
+    <div
+      class="hero-slide"
+      style="
+        background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1920&q=80');
+      "
+    ></div>
+    <div
+      class="hero-slide"
+      style="
+        background-image: url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1920&q=80');
+      "
+    ></div>
+    <div
+      class="hero-slide"
+      style="
+        background-image: url('https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=1920&q=80');
+      "
+    ></div>
+  </div>
+
+  <!-- Dark Overlay -->
+  <div
+    class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"
+  ></div>
+
+  <!-- Content -->
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+    <div class="text-center">
+      <h1
+        class="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 animate-fade-in-up"
+      >
+        Find Your Dream Vehicle
+      </h1>
+      <p
+        class="text-xl md:text-2xl mb-8 text-gray-100 animate-fade-in-up animation-delay-200"
+      >
+        Buy and sell vehicles with confidence
+      </p>
+
+      <!-- Search Bar -->
+      <div class="max-w-3xl mx-auto">
+        <div
+          class="bg-white rounded-lg shadow-2xl p-4 flex flex-col md:flex-row gap-3"
+        >
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            (keyup.enter)="onSearch()"
+            placeholder="Search by make, model, or keyword..."
+            class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900"
+          />
+
+          <select
+            [(ngModel)]="selectedBrand"
+            (change)="onSearch()"
+            class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900"
+          >
+            <option value="">All Brands</option>
+            @for (brand of brands(); track brand.id) {
+            <option [value]="brand.id">{{ brand.name }}</option>
+            }
+          </select>
+
+          <button (click)="onSearch()" class="btn-primary whitespace-nowrap">
+            <svg
+              class="w-5 h-5 inline mr-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+            Search
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filters Section -->
+<div class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-lg font-semibold text-gray-900">Filters</h3>
+      <div class="flex gap-2">
+        <button
+          (click)="toggleAdvancedFilters()"
+          class="text-sm text-gray-600 hover:text-gray-900 font-medium flex items-center gap-1"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+            />
+          </svg>
+          {{ showAdvancedFilters ? "Hide" : "Show" }} Advanced
+        </button>
+        @if (hasActiveFilters()) {
+        <button
+          (click)="clearFilters()"
+          class="text-sm text-primary-600 hover:text-primary-700 font-medium"
+        >
+          Clear All
+        </button>
+        }
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="mb-3">
+      <p class="text-sm text-gray-600 mb-2">Category</p>
+      <div class="flex flex-wrap gap-2">
+        @for (category of categories(); track category.id) {
+        <button
+          (click)="selectCategory(category.id)"
+          [class]="
+            selectedCategory === category.id.toString()
+              ? 'px-4 py-2 bg-primary-600 text-white rounded-full font-medium transition-all'
+              : 'px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-medium hover:bg-gray-200 transition-all'
+          "
+        >
+          {{ category.name }}
+        </button>
+        }
+      </div>
+    </div>
+
+    <!-- Advanced Filters -->
+    @if (showAdvancedFilters) {
+    <div class="border-t border-gray-200 pt-4 mt-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Condition Filter -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2"
+            >Condition</label
+          >
+          <select
+            [(ngModel)]="selectedCondition"
+            (change)="onSearch()"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+          >
+            <option value="">All Conditions</option>
+            @for (condition of conditions; track condition.value) {
+            <option [value]="condition.value">{{ condition.label }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Price Range -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2"
+            >Min Price</label
+          >
+          <input
+            type="number"
+            [(ngModel)]="minPrice"
+            (change)="onSearch()"
+            placeholder="$0"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2"
+            >Max Price</label
+          >
+          <input
+            type="number"
+            [(ngModel)]="maxPrice"
+            (change)="onSearch()"
+            placeholder="Any"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+          />
+        </div>
+
+        <!-- Year Range -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2"
+            >Year</label
+          >
+          <div class="flex gap-2">
+            <input
+              type="number"
+              [(ngModel)]="minYear"
+              (change)="onSearch()"
+              placeholder="From"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            />
+            <input
+              type="number"
+              [(ngModel)]="maxYear"
+              (change)="onSearch()"
+              placeholder="To"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+
+<!-- Vehicles Grid -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold text-gray-900">
+      @if (hasActiveFilters()) { Filtered Results } @else { Featured Vehicles }
+    </h2>
+    <p class="text-gray-600">
+      {{ vehicles().length }} vehicle{{ vehicles().length !== 1 ? "s" : "" }}
+      found
+    </p>
+  </div>
+
+  @if (loading()) {
+  <div class="flex justify-center items-center py-20">
+    <div
+      class="animate-spin rounded-full h-16 w-16 border-b-2 border-primary-600"
+    ></div>
+  </div>
+  } @else if (vehicles().length === 0) {
+  <div class="text-center py-20">
+    <svg
+      class="w-24 h-24 mx-auto text-gray-400 mb-4"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+      />
+    </svg>
+    <h3 class="text-xl font-semibold text-gray-900 mb-2">No vehicles found</h3>
+    <p class="text-gray-600 mb-4">Try adjusting your search or filters</p>
+    <button (click)="clearFilters()" class="btn-primary">Clear Filters</button>
+  </div>
+  } @else {
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+  >
+    @for (vehicle of vehicles(); track vehicle.id) {
+    <app-vehicle-card
+      [vehicle]="vehicle"
+      [showActions]="true"
+    ></app-vehicle-card>
+    }
+  </div>
+
+  <!-- Load More Button -->
+  <div class="text-center mt-8">
+    <button class="btn-secondary">Load More Vehicles</button>
+  </div>
+  }
+</div>

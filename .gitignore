@@ -1,0 +1,22 @@
+*.pyc
+__pycache__/
+db.sqlite3
+.env
+staticfiles/
+*.log
+venv/
+.vscode/
+.idea/
+
+# Media files - ignore uploaded content but keep folder structure
+media/*
+!media/.gitkeep
+!media/README.md
+!media/*/
+media/*/*.jpg
+media/*/*.jpeg
+media/*/*.png
+media/*/*.gif
+media/*/*.webp
+media/*/*.mp4
+!media/*/.gitkeep
